@@ -1,0 +1,34 @@
+
+[project]
+name = "forge-agent"
+version = "0.1.0"
+description = "FORGE - An Agentic AI Coding Assistant built with CrewAI"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "crewai>=1.15.49",
+    "gitpython>=3.2.1",
+    "openai>=2.54.0",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "rich>=14.3.4",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+forge = "forge.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv.build-backend]
+module-name = "forge"
+module-root = "src"
